@@ -1,31 +1,49 @@
 ﻿#include <cstdint>
+//CPU Struct
 struct CPU {
+	//Registers
 	uint8_t r[3] = {};
+	//Aliases
 	uint8_t& A = r[0];
 	uint8_t& X = r[1];
 	uint8_t& Y = r[2];
+	//Memory
 	uint8_t memory[65536] = {};
 	uint16_t pc = 0;
 	uint16_t sp = 0x0;
+	//Statuses
 	bool running = false;
 	bool zero_flag = false;
 	bool carry_flag = false;
 	bool sign_flag = false;
 	bool overflow_flag = false;
+	//Aliases
 	bool& Z = zero_flag;
 	bool& C = carry_flag;
 	bool& S = sign_flag;
 	bool& V = overflow_flag;
+	//Flags
 	uint8_t flags = static_cast<uint8_t>(zero_flag) | (static_cast<uint8_t>(carry_flag) << 1) | (static_cast<uint8_t>(sign_flag) << 2) | (static_cast<uint8_t>(overflow_flag) << 3);
+	/*Functions
+		Set Flags
+	*/
 	void setFlags(uint8_t value);
 	void setFlags(bool zero, bool carry, bool sign, bool overflow);
+	//Read
 	uint8_t read8(uint16_t addr);
-	void write8(uint16_t addr, uint8_t value);
 	uint16_t read16(uint16_t addr);
+	//Write
+	void write8(uint16_t addr, uint8_t value);
 	void write16(uint16_t addr, uint16_t value);
+	//Pop and Push
 	void push8(uint8_t value);
 	uint8_t pop8();
+	// Start
 	void start();
+	//Write (registers)
+	void write(uint8_t reg, uint8_t value);
+	//Read (registers)
+	uint8_t read(uint8_t reg);
 };
 using namespace std;
 void CPU::setFlags(uint8_t value) {
@@ -41,12 +59,6 @@ void CPU::setFlags(bool zero, bool carry, bool sign, bool overflow) {
 	sign_flag = sign;
 	overflow_flag = overflow;
 	flags = static_cast<uint8_t>(zero_flag) | (static_cast<uint8_t>(carry_flag) << 1) | (static_cast<uint8_t>(sign_flag) << 2) | (static_cast<uint8_t>(overflow_flag) << 3);
-}
-int main()
-{
-	uint16_t instruction = 0x0000;
-	CPU cpu;
-	cpu.start();
 }
 void CPU::start() {
 	setFlags(0);
@@ -78,4 +90,15 @@ void CPU::push8(uint8_t value) {
 uint8_t CPU::pop8() {
 	sp++;
 	return read8(sp);
+}
+void CPU::write(uint8_t reg, uint8_t value) {
+	reg = value;
+}
+uint8_t CPU::read(uint8_t reg) {
+	return reg;
+}
+int main()
+{
+	CPU cpu;
+	cpu.start();
 }
