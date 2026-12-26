@@ -57,7 +57,7 @@ mkdir build && cd build
 cmake ..
 cmake --build .
 ./ForgeVM_VPS
-
+```
 ## Quick Usage Example
 
 ```cpp
@@ -72,7 +72,7 @@ int main() {
     cpu.start();
     return 0;
 }
-
+```
 ## License
 
 MIT License
