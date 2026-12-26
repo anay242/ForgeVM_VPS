@@ -50,7 +50,7 @@ A lightweight C++20 8-bit Virtual Machine (VM) and Virtual Private Server (VPS) 
 ```bash
 g++ -std=c++20 -O2 -Wall -Wextra "ForgeVM VPS.cpp" -o forgevm_vps
 ./forgevm_vps
-    
+```
 ### Compile with CMake
 ```bash
 mkdir build && cd build
