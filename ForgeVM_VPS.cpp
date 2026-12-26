@@ -62,7 +62,6 @@ void CPU::setFlags(bool zero, bool carry, bool sign, bool overflow) {
 }
 void CPU::start() {
 	setFlags(0);
-	setFlags(0, 0, 0, 0);
 	sp = 0xFFFF;
 	running = true;
 	pc = 0x0000;
@@ -92,10 +91,15 @@ uint8_t CPU::pop8() {
 	return read8(sp);
 }
 void CPU::write(uint8_t reg, uint8_t value) {
-	reg = value;
+	if (reg < 3) {
+		r[reg] = value;
+	}
 }
 uint8_t CPU::read(uint8_t reg) {
-	return reg;
+	if (reg < 3) {
+		return r[reg];
+	}
+	return 0x0;
 }
 int main()
 {
