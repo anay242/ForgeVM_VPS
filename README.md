@@ -27,7 +27,7 @@ A lightweight C++20 8-bit Virtual Machine (VM) and Virtual Private Server (VPS) 
        │        Call Stack        │  (Grows downward from 0xFFFF)
 0xFFFF └──────────────────────────┘
 ## Core API (`struct CPU`)
-
+```
 * **Memory Access:**
   * `read8(addr)` / `write8(addr, value)` — Read or write a single byte.
   * `read16(addr)` / `write16(addr, value)` — Read or write a 16-bit Little-Endian word.
