@@ -1,4 +1,6 @@
 ﻿#include <cstdint>
+#include <iostream>
+#include <string>
 //CPU Struct
 struct CPU {
 	//Registers
@@ -73,14 +75,14 @@ uint8_t CPU::read8(uint16_t addr) {
 	return memory[addr];
 }
 uint16_t CPU::read16(uint16_t addr) {
-	return static_cast<uint16_t>(memory[addr]) | (static_cast<uint16_t>(memory[addr + 1]) << 8);
+	return static_cast<uint16_t>(memory[addr]) | (static_cast<uint16_t>(static_cast<uint16_t>(memory[addr + 1])) << 8);
 }
 void CPU::write8(uint16_t addr, uint8_t value) {
 	memory[addr] = value;
 }
 void CPU::write16(uint16_t addr, uint16_t value) {
 	memory[addr] = value & 0xFF;
-	memory[addr + 1] = (value >> 8) & 0xFF;
+	memory[static_cast<uint16_t>(addr + 1)] = (value >> 8) & 0xFF;
 }
 void CPU::push8(uint8_t value) {
 	write8(sp, value);
@@ -105,4 +107,16 @@ int main()
 {
 	CPU cpu;
 	cpu.start();
+	/*Test
+	string instruction;
+	cout << "Give value to store in memory" << std::endl;
+	getline(std::cin,instruction);
+	cpu.write8(0x0000, static_cast<uint8_t>(stoi(instruction,nullptr,0)));
+	uint8_t value = cpu.read8(0x0000);
+	cout << "Value at 0x0000: " << hex << static_cast<int>(value) << std::endl;
+	cpu.push8(0x10);
+	cpu.push8(0x20);
+	uint8_t popped_value = cpu.pop8();
+	cout << "Popped value: " << hex << static_cast<int>(popped_value) << std::endl;
+	*/
 }
