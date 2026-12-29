@@ -8,7 +8,7 @@ A lightweight C++20 8-bit Virtual Machine (VM) and Virtual Private Server (VPS) 
 | :--- | :--- |
 | **Data Width** | 8-bit (`uint8_t`) |
 | **Address Space** | 64 KB (`0x0000` – `0xFFFF`) |
-| **Instruction Width** | 16-bit (`uint16_t`, Little-Endian) |
+| **Instruction Width** | Variable-length (8,16)-bit (`uint16_t`, Little-Endian) |
 | **General Registers** | 3 × 8-bit (`A`, `X`, `Y`) |
 | **Program Counter (`pc`)** | 16-bit (`uint16_t`), initializes at `0x0000` |
 | **Stack Pointer (`sp`)** | 16-bit (`uint16_t`), initializes at `0xFFFF` (grows downward) |
@@ -48,7 +48,7 @@ A lightweight C++20 8-bit Virtual Machine (VM) and Virtual Private Server (VPS) 
 
 ### Compile with `g++`
 ```bash
-g++ -std=c++20 -O2 -Wall -Wextra "ForgeVM VPS.cpp" -o forgevm_vps
+g++ -std=c++20 -O2 -Wall -Wextra "ForgeVM_VPS.cpp" -o forgevm_vps
 ./forgevm_vps
 ```
 ### Compile with CMake
@@ -70,9 +70,10 @@ int main() {
     cpu.write16(0x0004, 0xFF00); // Halt          (0x0004 - 0x0005)
 
     cpu.start();
+    cpu.run();
     return 0;
 }
 ```
 ## License
 
-MIT License
+Apache 2.0 License
