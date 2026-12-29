@@ -40,6 +40,28 @@ A lightweight C++20 8-bit Virtual Machine (VM) and Virtual Private Server (VPS) 
   * `setFlags(value)` / `setFlags(zero, carry, sign, overflow)` — Updates CPU condition flags (`Z`, `C`, `S`, `V`).
   * `start()` — Resets registers, sets `pc = 0x0000`, `sp = 0xFFFF`, and starts execution.
 
+## Instruction Set (Opcodes)
+
+| Opcode | Mnemonic | Size | Description | Flags Affected |
+| :--- | :--- | :--- | :--- | :--- |
+| `0x00` | `NOP` | 1 byte | No operation | None |
+| `0x10` | `LDA #imm` | 2 bytes | Load immediate 8-bit value into `A` | `Z`, `S` |
+| `0x11` | `LDX #imm` | 2 bytes | Load immediate 8-bit value into `X` | `Z`, `S` |
+| `0x12` | `LDY #imm` | 2 bytes | Load immediate 8-bit value into `Y` | `Z`, `S` |
+| `0x13` | `STA addr` | 3 bytes | Store `A` into 16-bit memory address | None |
+| `0x14` | `STX addr` | 3 bytes | Store `X` into 16-bit memory address | None |
+| `0x15` | `STY addr` | 3 bytes | Store `Y` into 16-bit memory address | None |
+| `0x16` | `LDA addr` | 3 bytes | Load `A` from 16-bit memory address | `Z`, `S` |
+| `0x17` | `LDX addr` | 3 bytes | Load `X` from 16-bit memory address | `Z`, `S` |
+| `0x18` | `LDY addr` | 3 bytes | Load `Y` from 16-bit memory address | `Z`, `S` |
+| `0x19` | `TXA` | 1 byte | Transfer `X` to `A` | `Z`, `S` |
+| `0x1A` | `TYA` | 1 byte | Transfer `Y` to `A` | `Z`, `S` |
+| `0x1B` | `TAX` | 1 byte | Transfer `A` to `X` | `Z`, `S` |
+| `0x1C` | `TYX` | 1 byte | Transfer `Y` to `X` | `Z`, `S` |
+| `0x1D` | `TAY` | 1 byte | Transfer `A` to `Y` | `Z`, `S` |
+| `0x1E` | `TXY` | 1 byte | Transfer `X` to `Y` | `Z`, `S` |
+| `0xFF` | `HLT` | 1 byte | Halt CPU execution | None |
+
 ## Building & Running
 
 ### Prerequisites
