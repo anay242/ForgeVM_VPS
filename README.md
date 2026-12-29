@@ -8,7 +8,7 @@ A lightweight C++20 8-bit Virtual Machine (VM) and Virtual Private Server (VPS) 
 | :--- | :--- |
 | **Data Width** | 8-bit (`uint8_t`) |
 | **Address Space** | 64 KB (`0x0000` – `0xFFFF`) |
-| **Instruction Width** | Variable-length (8,16)-bit (`uint16_t`, Little-Endian) |
+| **Instruction Width** | Variable-length (1, 2, or 3 bytes; Little-Endian addresses) |
 | **General Registers** | 3 × 8-bit (`A`, `X`, `Y`) |
 | **Program Counter (`pc`)** | 16-bit (`uint16_t`), initializes at `0x0000` |
 | **Stack Pointer (`sp`)** | 16-bit (`uint16_t`), initializes at `0xFFFF` (grows downward) |
@@ -18,13 +18,13 @@ A lightweight C++20 8-bit Virtual Machine (VM) and Virtual Private Server (VPS) 
 
 ```text
 0x0000 ┌──────────────────────────┐
-       │   Program Instructions   │  (Grows upward: +2 bytes per instruction)
+       │   Program Instructions   │ (Grows upward: 1–3 bytes per instruction)
        │            ▼             │
        │                          │
        │      Available RAM       │
        │                          │
        │            ▲             │
-       │        Call Stack        │  (Grows downward from 0xFFFF)
+       │        Call Stack        │ (Grows downward from 0xFFFF)
 0xFFFF └──────────────────────────┘
 ## Core API (`struct CPU`)
 ```
@@ -56,7 +56,6 @@ g++ -std=c++20 -O2 -Wall -Wextra "ForgeVM_VPS.cpp" -o forgevm_vps
 mkdir build && cd build
 cmake ..
 cmake --build .
-./ForgeVM_VPS
 ```
 ## Quick Usage Example
 
@@ -64,10 +63,12 @@ cmake --build .
 int main() {
     CPU cpu;
 
-    // Load 16-bit instructions starting at 0x0000
-    cpu.write16(0x0000, 0x1005); // Instruction 0 (0x0000 - 0x0001)
-    cpu.write16(0x0002, 0x210A); // Instruction 1 (0x0002 - 0x0003)
-    cpu.write16(0x0004, 0xFF00); // Halt          (0x0004 - 0x0005)
+    // Load variable-length instructions starting at 0x0000
+    cpu.write8(0x0000, 0x10);    // LDA immediate (opcode)
+    cpu.write8(0x0001, 0x05);    // Value 0x05 (1-byte operand)
+    cpu.write8(0x0002, 0x13);    // STA absolute (opcode)
+    cpu.write16(0x0003, 0x0200); // Address 0x0200 (2-byte Little-Endian operand)
+    cpu.write8(0x0005, 0xFF);    // Halt
 
     cpu.start();
     cpu.run();

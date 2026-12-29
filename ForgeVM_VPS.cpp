@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+using namespace std;	
 struct CPU {
 	uint8_t r[3] = {};
 	uint8_t& A = r[0];
@@ -36,7 +37,6 @@ struct CPU {
 	void run();
 	void loadProgram(vector<uint16_t,allocator<uint16_t>> program, uint16_t addr = 0x0000);
 };
-using namespace std;
 void CPU::setFlags(uint8_t value) {
 	zero_flag = value & 0x01;
 	carry_flag = (value >> 1) & 0x01;
