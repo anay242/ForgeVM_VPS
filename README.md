@@ -60,6 +60,73 @@ A lightweight C++20 8-bit Virtual Machine (VM) and Virtual Private Server (VPS) 
 | `0x1C` | `TYX` | 1 byte | Transfer `Y` to `X` | `Z`, `S` |
 | `0x1D` | `TAY` | 1 byte | Transfer `A` to `Y` | `Z`, `S` |
 | `0x1E` | `TXY` | 1 byte | Transfer `X` to `Y` | `Z`, `S` |
+| `0x20` | `PHA` | 1 byte | Push `A` onto stack | None |
+| `0x21` | `PHX` | 1 byte | Push `X` onto stack | None |
+| `0x22` | `PHY` | 1 byte | Push `Y` onto stack | None |
+| `0x23` | `PHP` | 1 byte | Push status `flags` onto stack | None |
+| `0x24` | `PLA` | 1 byte | Pull `A` from stack | `Z`, `S` |
+| `0x25` | `PLX` | 1 byte | Pull `X` from stack | `Z`, `S` |
+| `0x26` | `PLY` | 1 byte | Pull `Y` from stack | `Z`, `S` |
+| `0x27` | `PLP` | 1 byte | Pull status `flags` from stack | `Z`, `C`, `S`, `V` |
+| `0x30` | `ADC #imm` | 2 bytes | Add immediate 8-bit value to `A` with carry | `Z`, `C`, `S`, `V` |
+| `0x31` | `ADC addr` | 3 bytes | Add value at 16-bit address to `A` with carry | `Z`, `C`, `S`, `V` |
+| `0x32` | `SBC #imm` | 2 bytes | Subtract immediate 8-bit value from `A` with borrow | `Z`, `C`, `S`, `V` |
+| `0x33` | `SBC addr` | 3 bytes | Subtract value at 16-bit address from `A` with borrow | `Z`, `C`, `S`, `V` |
+| `0x34` | `INA` | 1 byte | Increment `A` | `Z`, `S` |
+| `0x35` | `INX` | 1 byte | Increment `X` | `Z`, `S` |
+| `0x36` | `INY` | 1 byte | Increment `Y` | `Z`, `S` |
+| `0x37` | `DEA` | 1 byte | Decrement `A` | `Z`, `S` |
+| `0x38` | `DEX` | 1 byte | Decrement `X` | `Z`, `S` |
+| `0x39` | `DEY` | 1 byte | Decrement `Y` | `Z`, `S` |
+| `0x3A` | `INC addr` | 3 bytes | Increment value at 16-bit memory address | `Z`, `S` |
+| `0x3B` | `DEC addr` | 3 bytes | Decrement value at 16-bit memory address | `Z`, `S` |
+| `0x40` | `AND #imm` | 2 bytes | Bitwise AND `A` with immediate 8-bit value | `Z`, `S` |
+| `0x41` | `AND addr` | 3 bytes | Bitwise AND `A` with value at 16-bit address | `Z`, `S` |
+| `0x42` | `ORA #imm` | 2 bytes | Bitwise OR `A` with immediate 8-bit value | `Z`, `S` |
+| `0x43` | `ORA addr` | 3 bytes | Bitwise OR `A` with value at 16-bit address | `Z`, `S` |
+| `0x44` | `EOR #imm` | 2 bytes | Bitwise XOR `A` with immediate 8-bit value | `Z`, `S` |
+| `0x45` | `EOR addr` | 3 bytes | Bitwise XOR `A` with value at 16-bit address | `Z`, `S` |
+| `0x46` | `ANDX #imm` | 2 bytes | Bitwise AND `X` with immediate 8-bit value | `Z`, `S` |
+| `0x47` | `ANDX addr` | 3 bytes | Bitwise AND `X` with value at 16-bit address | `Z`, `S` |
+| `0x48` | `ORX #imm` | 2 bytes | Bitwise OR `X` with immediate 8-bit value | `Z`, `S` |
+| `0x49` | `ORX addr` | 3 bytes | Bitwise OR `X` with value at 16-bit address | `Z`, `S` |
+| `0x4A` | `EORX #imm` | 2 bytes | Bitwise XOR `X` with immediate 8-bit value | `Z`, `S` |
+| `0x4B` | `EORX addr` | 3 bytes | Bitwise XOR `X` with value at 16-bit address | `Z`, `S` |
+| `0x4C` | `ANDY #imm` | 2 bytes | Bitwise AND `Y` with immediate 8-bit value | `Z`, `S` |
+| `0x4D` | `ANDY addr` | 3 bytes | Bitwise AND `Y` with value at 16-bit address | `Z`, `S` |
+| `0x4E` | `ORY #imm` | 2 bytes | Bitwise OR `Y` with immediate 8-bit value | `Z`, `S` |
+| `0x4F` | `ORY addr` | 3 bytes | Bitwise OR `Y` with value at 16-bit address | `Z`, `S` |
+| `0x50` | `EORY #imm` | 2 bytes | Bitwise XOR `Y` with immediate 8-bit value | `Z`, `S` |
+| `0x51` | `EORY addr` | 3 bytes | Bitwise XOR `Y` with value at 16-bit address | `Z`, `S` |
+| `0x52` | `ASL A` | 1 byte | Arithmetic shift left `A` | `Z`, `C`, `S` |
+| `0x53` | `LSR A` | 1 byte | Logical shift right `A` | `Z`, `C`, `S` |
+| `0x54` | `ROL A` | 1 byte | Rotate left `A` | `Z`, `C`, `S` |
+| `0x55` | `ROR A` | 1 byte | Rotate right `A` | `Z`, `C`, `S` |
+| `0x56` | `ASL X` | 1 byte | Arithmetic shift left `X` | `Z`, `C`, `S` |
+| `0x57` | `LSR X` | 1 byte | Logical shift right `X` | `Z`, `C`, `S` |
+| `0x58` | `ROL X` | 1 byte | Rotate left `X` | `Z`, `C`, `S` |
+| `0x59` | `ROR X` | 1 byte | Rotate right `X` | `Z`, `C`, `S` |
+| `0x5A` | `ASL Y` | 1 byte | Arithmetic shift left `Y` | `Z`, `C`, `S` |
+| `0x5B` | `LSR Y` | 1 byte | Logical shift right `Y` | `Z`, `C`, `S` |
+| `0x5C` | `ROL Y` | 1 byte | Rotate left `Y` | `Z`, `C`, `S` |
+| `0x5D` | `ROR Y` | 1 byte | Rotate right `Y` | `Z`, `C`, `S` |
+| `0x60` | `CMP #imm` | 2 bytes | Compare `A` with immediate 8-bit value | `Z`, `C`, `S` |
+| `0x61` | `CMP addr` | 3 bytes | Compare `A` with value at 16-bit address | `Z`, `C`, `S` |
+| `0x62` | `CPX #imm` | 2 bytes | Compare `X` with immediate 8-bit value | `Z`, `C`, `S` |
+| `0x63` | `CPX addr` | 3 bytes | Compare `X` with value at 16-bit address | `Z`, `C`, `S` |
+| `0x64` | `CPY #imm` | 2 bytes | Compare `Y` with immediate 8-bit value | `Z`, `C`, `S` |
+| `0x65` | `CPY addr` | 3 bytes | Compare `Y` with value at 16-bit address | `Z`, `C`, `S` |
+| `0x66` | `JMP addr` | 3 bytes | Jump to 16-bit address | None |
+| `0x67` | `JSR addr` | 3 bytes | Jump to subroutine at 16-bit address | None |
+| `0x68` | `RTS` | 1 byte | Return from subroutine | None |
+| `0x69` | `BEQ rel` | 2 bytes | Branch if Equal (`Z == true`) | None |
+| `0x6A` | `BNE rel` | 2 bytes | Branch if Not Equal (`Z == false`) | None |
+| `0x6B` | `BCS rel` | 2 bytes | Branch if Carry Set (`C == true`) | None |
+| `0x6C` | `BCC rel` | 2 bytes | Branch if Carry Clear (`C == false`) | None |
+| `0x6D` | `BMI rel` | 2 bytes | Branch if Minus (`S == true`) | None |
+| `0x6E` | `BPL rel` | 2 bytes | Branch if Plus (`S == false`) | None |
+| `0x6F` | `BVS rel` | 2 bytes | Branch if Overflow Set (`V == true`) | None |
+| `0x70` | `BVC rel` | 2 bytes | Branch if Overflow Clear (`V == false`) | None |
 | `0xFF` | `HLT` | 1 byte | Halt CPU execution | None |
 
 ## Building & Running
