@@ -127,7 +127,34 @@ A lightweight C++20 8-bit Virtual Machine (VM) and Virtual Private Server (VPS) 
 | `0x6E` | `BPL rel` | 2 bytes | Branch if Plus (`S == false`) | None |
 | `0x6F` | `BVS rel` | 2 bytes | Branch if Overflow Set (`V == true`) | None |
 | `0x70` | `BVC rel` | 2 bytes | Branch if Overflow Clear (`V == false`) | None |
+| `0x71` | `CLC` | 1 byte | Clear `C` flag to `0`| `C` |
+| `0x72` | `SEC` | 1 byte | Set `C` flag  to `1` | `C` |
+| `0x73` | `CLV` | 1 byte | Clear `V` flag to `0`| `V` |
+| `0x74` | `SYS` | 1 byte | Invoke VM syscall selected by `A` (arguments/returns in `X`, `Y`) | None |  
 | `0xFF` | `HLT` | 1 byte | Halt CPU execution | None |
+
+### `0x74` (`SYS`) Syscall Table
+
+| `A` | Name | Inputs | Outputs / Effect |
+| :--- | :--- | :--- | :--- |
+| `1` | Print Char | `X` (ASCII char) | Prints `X` as a character |
+| `2` | Print 8-bit Int | `X` (`0`–`255`) | Prints `X` as a decimal integer |
+| `3` | Read Char | None | Reads a character into `X` |
+| `4` | Print 2-Byte String | `Y:X` (address) | Prints 2-byte little-endian string at `Y:X` |
+| `5` | Print String | `Y:X` (address) | Prints null-terminated string at `Y:X` |
+| `6` | Read Line | `Y:X` (buffer address) | Reads line into RAM at `Y:X` (`0x00`-terminated) |
+| `7` | Print Newline | None | Prints `'\n'` and flushes output |
+| `8` | Read 16-bit Int | None | Reads decimal `int16_t` into `Y:X` (little-endian) |
+| `9` | Sleep / Delay | `Y:X` (milliseconds) | Pauses execution for `((Y << 8) \| X)` ms |
+| `10` | Random Byte | None | Stores random `0`–`255` byte in `X` |
+| `11` | Get Uptime | `X` (`0` = wall ms, `1` = cycle ms) | Stores 16-bit elapsed ms in `Y:X` |
+| `12` | Exit | `X` (exit code) | Sets `exit_code = X` and halts CPU |
+| `13` | Load Binary | `Y:X` (filename address) | Loads file from `vm_fs` to `0x2000`; `X = 0` OK, `1` err |
+| `14` | Save RAM Slice | `Y:X` (6-byte param block) | Saves RAM slice to `vm_fs`; `X = 0` OK, `1` err |
+| `15` | List Directory (`ls`) | None | Prints files in `vm_fs`; `X = 0` OK, `1` err |
+| `16` | Clear Screen (`cls`) | None | Sends ANSI `\033[2J\033[H` |
+| `17` | Set Cursor (`gotoxy`) | `X` (col), `Y` (row) | Moves cursor via ANSI `\033[<Y+1>;<X+1>H` |
+| `18` | Print 16-bit Int | `Y:X` (`0`–`65535`) | Prints `((Y << 8) \| X)` as unsigned decimal |
 
 ## Building & Running
 
